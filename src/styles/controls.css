@@ -1,0 +1,166 @@
+/* ---------- controls ---------- */
+.dsh-genui-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--dsw-alias-border-l1, #eaeef2);
+  border-radius: var(--dsw-radius-sm, 8px);
+  background: var(--dsw-alias-bg-base, #ffffff);
+}
+.dsh-genui-control {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-secondary, #4d5560);
+}
+.dsh-genui-control-inline {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+.dsh-genui-control-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: baseline;
+}
+.dsh-genui-control-value {
+  color: var(--dsw-alias-label-primary, #1f2328);
+  font-variant-numeric: tabular-nums;
+}
+.dsh-genui-select {
+  width: 100%;
+  padding: 5px 8px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--dsw-alias-label-primary, #1f2328);
+  background: var(--dsw-alias-bg-layer-1, #ffffff);
+  border: 1px solid var(--dsw-alias-border-l2, #d0d7de);
+  border-radius: var(--dsw-radius-sm, 8px);
+}
+.dsh-genui-slider {
+  width: 100%;
+  accent-color: var(--dsw-alias-state-business-primary, #2563eb);
+}
+.dsh-genui-action {
+  align-self: flex-start;
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--dsw-alias-label-primary, #1f2328);
+  background: var(--dsw-alias-bg-layer-1, #ffffff);
+  border: 1px solid var(--dsw-alias-border-l2, #d0d7de);
+  border-radius: var(--dsw-radius-sm, 8px);
+  cursor: pointer;
+}
+.dsh-genui-action:hover:not(:disabled) {
+  background: var(--dsw-alias-interactive-bg-hover, rgba(0, 0, 0, 0.05));
+}
+.dsh-genui-action:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.dsh-genui-action:focus-visible {
+  outline: 2px solid var(--dsw-alias-state-business-primary);
+  outline-offset: 2px;
+}
+.dsh-genui-notice {
+  padding: 6px 12px;
+  border-top: 1px solid var(--dsw-alias-border-l1, #eaeef2);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-secondary, #4d5560);
+}
+.dsh-genui-notice-error {
+  color: #dc2626;
+}
+
+.dsh-genui-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--dsw-alias-border-l1, #eaeef2);
+  background: color-mix(in srgb, #2563eb 4%, transparent);
+}
+.dsh-genui-confirm-head {
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--dsw-alias-label-tertiary, #8b949e);
+}
+.dsh-genui-confirm-text {
+  padding: 8px 10px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--dsw-alias-label-primary, #1f2328);
+  white-space: pre-wrap;
+  word-break: break-word;
+  border: 1px dashed var(--dsw-alias-border-l2, #d0d7de);
+  border-radius: var(--dsw-radius-sm, 8px);
+  background: var(--dsw-alias-bg-base, #ffffff);
+}
+.dsh-genui-confirm-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dsh-genui-input {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  padding: 5px 8px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--dsw-alias-label-primary, #1f2328);
+  background: var(--dsw-alias-bg-layer-1, #ffffff);
+  border: 1px solid var(--dsw-alias-border-l2, #d0d7de);
+  border-radius: var(--dsw-radius-sm, 8px);
+}
+.dsh-genui-input[type='color'] {
+  padding: 3px;
+  height: 34px;
+  cursor: pointer;
+}
+[data-ds-dark-theme] .dsh-genui-input {
+  color-scheme: dark;
+}
+.dsh-genui-input:invalid,
+.dsh-genui-input[aria-invalid='true'] {
+  border-color: var(--dsw-alias-state-error-primary, #c94444);
+}
+.dsh-genui-multiselect {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  margin: 0;
+}
+.dsh-genui-multiselect legend {
+  padding: 0 0 4px;
+}
+.dsh-genui-input:focus-visible {
+  outline: 2px solid var(--dsw-alias-state-business-primary);
+  outline-offset: 1px;
+}
+.dsh-genui-radios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.dsh-genui-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--dsw-alias-label-primary, #1f2328);
+  cursor: pointer;
+}
+.dsh-genui-radio input {
+  accent-color: var(--dsw-alias-state-business-primary, #2563eb);
+}

@@ -1,0 +1,5 @@
+# dsh-genui: inline diagrams, structured controls, global usage preferences
+# and model-facing component guidance.
+- insert:
+    - id: genui
+      name: dsh-genui

@@ -1,0 +1,38 @@
+.dsh-genui-card-shell {
+  min-width: 0;
+}
+.dsh-genui-card-shell > .dsh-genui-card > .dsh-genui-card-head {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+.dsh-genui-card-shell .dsh-genui-card-head > .dsh-genui-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.dsh-genui-card-shell > .dsh-genui-card[data-expanded] {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--dsw-alias-label-primary, #1f2328);
+  background: var(--dsw-alias-bg-base, #fff);
+}
+.dsh-genui-card-shell > .dsh-genui-card[data-expanded] > * {
+  flex-shrink: 0;
+}
+.dsh-genui-card-shell > .dsh-genui-card[data-expanded] > .dsh-genui-card-head {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--dsw-alias-bg-layer-1, #fff);
+}

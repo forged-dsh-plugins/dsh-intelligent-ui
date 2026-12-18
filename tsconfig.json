@@ -1,0 +1,14 @@
+{
+  "extends": "./config/tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["react", "react-dom"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react",
+    "resolveJsonModule": true,
+    "noEmit": true
+  },
+  "include": ["src/components", "src/hooks", "src/styles", "src/dsh-bindings/client", "src/dsh-bindings/settings"],
+  "exclude": ["src/dsh-bindings/settings/persistence.ts"]
+}

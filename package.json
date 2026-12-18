@@ -1,0 +1,72 @@
+{
+  "name": "dsh-genui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Generative UI for the DeepSeek Harness Web chat: assistant replies render Mermaid diagrams, structured cards and drawio schematics inline, with global model guidance.",
+  "exports": {
+    ".": "./dist/dsh-bindings/host/index.js",
+    "./client": "./dist/client/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./asset/icon.svg"
+  },
+  "files": [
+    "dist",
+    "document/agents",
+    "document/assets/components",
+    "locale/*.json",
+    "asset/icon.svg",
+    "cordis.patch.yml"
+  ],
+  "scripts": {
+    "build": "vite build && node scripts/build-engines.mjs && pnpm run build:host",
+    "build:host": "node scripts/copy-assets.mjs && tsc -p tsconfig.host.json",
+    "build:watch": "vite build --watch",
+    "lint": "eslint src --max-warnings=0",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\"",
+    "typecheck": "tsc -p config/tsconfig.shared.json && tsc -p tsconfig.json --noEmit && tsc -p tsconfig.host.json --noEmit",
+    "check": "pnpm run format:check && pnpm run lint && pnpm run typecheck && pnpm run build && pnpm test && node --test test/host-*.test.mjs && node test/smoke.mjs",
+    "harness": "node test/browser/build.mjs",
+    "test:interactions": "node test/browser/gallery.mjs --interactions-only",
+    "test": "vite build --config test/pure/vite.config.ts && vite build --config test/view/vite.config.ts && node --test test/pure/*.test.mjs test/view/*.test.mjs",
+    "test:host": "pnpm run build:host && node --test test/host-*.test.mjs"
+  },
+  "prettier": {
+    "semi": false,
+    "singleQuote": true,
+    "printWidth": 120,
+    "arrowParens": "avoid"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.18.9",
+    "@types/react": "^18.3.27",
+    "@types/react-dom": "^18.3.7",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "prettier": "^3.10.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0",
+    "vite": "^7.1.12"
+  },
+  "dependencies": {
+    "katex": "^0.19.1",
+    "mermaid": "^12.3.0",
+    "zod": "4.6.7"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-chat"
+      ]
+    }
+  }
+}

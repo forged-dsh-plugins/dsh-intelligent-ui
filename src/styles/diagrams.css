@@ -1,0 +1,192 @@
+.dsh-genui-card-sub {
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--dsw-alias-label-tertiary, #8b949e);
+  white-space: nowrap;
+}
+.dsh-genui-drawio {
+  padding: 12px;
+  min-height: 56px;
+  overflow: auto;
+  background: var(--dsw-alias-bg-layer-1, #ffffff);
+}
+.dsh-genui-drawio .mxgraph {
+  max-width: 100%;
+}
+.dsh-genui-drawio-canvas:empty {
+  display: none;
+}
+.dsh-genui-drawio-canvas {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-height: 240px;
+}
+.dsh-genui-drawio-canvas .mxgraph {
+  width: 100%;
+}
+.dsh-genui-drawio svg {
+  max-width: 100%;
+  height: auto;
+  background: transparent !important;
+  font-family: var(--dsw-font-family, inherit);
+}
+.dsh-genui-drawio svg text {
+  font-family: var(--dsw-font-family, inherit) !important;
+}
+.dsh-genui-drawio .mxgraph .mxToolbar,
+.dsh-genui-drawio .mxgraph .mxNavigation {
+  display: none !important;
+}
+.dsh-genui-drawio svg[style*='background'] {
+  background: transparent !important;
+}
+.dsh-genui-issues {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--dsw-alias-border-l1, #eaeef2);
+  background: color-mix(in srgb, #d97706 5%, transparent);
+}
+.dsh-genui-issue {
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--dsw-alias-label-secondary, #4d5560);
+}
+.dsh-genui-issue-error {
+  color: #dc2626;
+}
+
+.dsh-genui-zoom {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--dsw-alias-border-l1, #eaeef2);
+  background: var(--dsw-alias-bg-layer-1, #ffffff);
+}
+.dsh-genui-zoom-btn {
+  min-width: 28px;
+  height: 24px;
+  padding: 0 8px;
+  font: inherit;
+  font-size: 12px;
+  line-height: 22px;
+  color: var(--dsw-alias-label-secondary, #4d5560);
+  background: transparent;
+  border: 1px solid var(--dsw-alias-border-l2, #d0d7de);
+  border-radius: var(--dsw-radius-sm, 8px);
+  cursor: pointer;
+}
+.dsh-genui-zoom-btn:hover {
+  background: var(--dsw-alias-interactive-bg-hover, rgba(0, 0, 0, 0.05));
+  color: var(--dsw-alias-label-primary, #1f2328);
+}
+.dsh-genui-zoom-btn:focus-visible {
+  outline: 2px solid var(--dsw-alias-state-business-primary);
+  outline-offset: 2px;
+}
+
+.dsh-genui-badge {
+  font-size: 11px;
+  line-height: 16px;
+  padding: 0 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.dsh-genui-badge-ok {
+  color: #16a34a;
+  background: color-mix(in srgb, #16a34a 12%, transparent);
+}
+.dsh-genui-badge-warn {
+  color: #d97706;
+  background: color-mix(in srgb, #d97706 12%, transparent);
+}
+.dsh-genui-badge-error {
+  color: #dc2626;
+  background: color-mix(in srgb, #dc2626 12%, transparent);
+}
+
+.dsh-genui-chart {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.dsh-genui-chart svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.dsh-genui-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--dsw-alias-label-secondary, #4d5560);
+}
+.dsh-genui-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.dsh-genui-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex: none;
+}
+.dsh-genui-chart-unit {
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--dsw-alias-label-tertiary, #8b949e);
+}
+
+.dsh-genui-chart-plot {
+  position: relative;
+}
+.dsh-genui-chart-tip {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 8px));
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  min-width: 96px;
+  max-width: 240px;
+  background: var(--dsw-alias-bg-layer-1, #ffffff);
+  border: 1px solid var(--dsw-alias-border-l2, #d0d7de);
+  border-radius: var(--dsw-radius-sm, 8px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  pointer-events: none;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--dsw-alias-label-primary, #1f2328);
+}
+.dsh-genui-chart-tip-title {
+  font-weight: 600;
+  margin-bottom: 2px;
+  white-space: nowrap;
+}
+.dsh-genui-chart-tip-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.dsh-genui-chart-tip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  flex: none;
+}
+.dsh-genui-chart-tip-name {
+  color: var(--dsw-alias-label-secondary, #4d5560);
+}
+.dsh-genui-chart-tip-value {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}

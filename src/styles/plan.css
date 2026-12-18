@@ -1,0 +1,406 @@
+/* ---------- plan ---------- */
+.dsh-genui-plan {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dsh-genui-plan-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.dsh-genui-plan-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.dsh-genui-plan-title {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--dsw-alias-label-primary, #1f2328);
+}
+.dsh-genui-plan-goal {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-secondary, #4d5560);
+}
+.dsh-genui-plan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--dsw-alias-label-tertiary, #8b949e);
+  font-variant-numeric: tabular-nums;
+}
+.dsh-genui-plan-deadline {
+  color: var(--dsw-alias-label-secondary, #4d5560);
+}
+.dsh-genui-plan-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+.dsh-genui-plan-ring {
+  position: relative;
+  width: 44px;
+  height: 44px;
+}
+.dsh-genui-plan-ring svg {
+  display: block;
+  width: 44px;
+  height: 44px;
+  transform: rotate(-90deg);
+}
+.dsh-genui-plan-ring-track {
+  fill: none;
+  stroke: color-mix(in srgb, var(--dsw-alias-label-primary, #1f2328) 12%, transparent);
+  stroke-width: 3.5;
+}
+.dsh-genui-plan-ring-fill {
+  fill: none;
+  stroke: var(--dsw-alias-state-business-primary, #4d6bfe);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.dsh-genui-plan-ring-value {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  line-height: 1;
+  font-weight: 600;
+  color: var(--dsw-alias-label-secondary, #4d5560);
+  font-variant-numeric: tabular-nums;
+}
+.dsh-genui-plan-toggle-all {
+  border: 0;
+  background: transparent;
+  padding: 1px 5px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--dsw-alias-label-tertiary, #8b949e);
+}
+.dsh-genui-plan-toggle-all:hover {
+  background: var(--dsw-alias-interactive-bg-hover, rgba(0, 0, 0, 0.05));
+  color: var(--dsw-alias-label-primary, #1f2328);
+}
+.dsh-genui-plan-toggle-all:focus-visible,
+.dsh-genui-plan-row:focus-visible,
+.dsh-genui-plan-task input:focus-visible + .dsh-genui-plan-box {
+  outline: 2px solid var(--dsw-alias-state-business-primary, #4d6bfe);
+  outline-offset: 2px;
+}
+.dsh-genui-plan-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+/* Off-screen phases skip layout and paint; scrolling a long plan stays cheap. */
+.dsh-genui-plan-item {
+  position: relative;
+  padding: 0 0 10px 0;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 56px;
+}
+.dsh-genui-plan-item::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 19px;
+  bottom: -5px;
+  width: 1px;
+  background: var(--dsw-alias-border-l2, #d0d7de);
+}
+.dsh-genui-plan-item[data-state='done']::before {
+  background: color-mix(in srgb, #16a34a 45%, transparent);
+}
+.dsh-genui-plan-item[data-state='error']::before {
+  background: color-mix(in srgb, #dc2626 40%, transparent);
+}
+.dsh-genui-plan-item:last-child::before {
+  display: none;
+}
+.dsh-genui-plan-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  padding: 3px 6px 3px 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 0.12s linear;
+}
+div.dsh-genui-plan-row {
+  cursor: default;
+}
+.dsh-genui-plan-row:hover {
+  background: color-mix(in srgb, var(--dsw-alias-label-primary, #1f2328) 3.5%, transparent);
+}
+.dsh-genui-plan-dot {
+  position: relative;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--dsw-alias-border-l2, #d0d7de);
+  transition:
+    box-shadow 0.15s linear,
+    background-color 0.15s linear,
+    transform 0.15s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.dsh-genui-plan-row:hover .dsh-genui-plan-dot {
+  transform: scale(1.18);
+}
+.dsh-genui-plan-item[data-state='done'] .dsh-genui-plan-dot {
+  background: #16a34a;
+  box-shadow: none;
+}
+.dsh-genui-plan-item[data-state='current'] .dsh-genui-plan-dot {
+  background: var(--dsw-alias-bg-layer-1, #fff);
+  box-shadow: inset 0 0 0 2px var(--dsw-alias-state-business-primary, #4d6bfe);
+}
+.dsh-genui-plan-item[data-state='error'] .dsh-genui-plan-dot {
+  background: #dc2626;
+  box-shadow: none;
+}
+/* Compositor-only pulse, and no pulse at all when motion is reduced. */
+.dsh-genui-plan-item[data-state='current'] .dsh-genui-plan-dot::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4d6bfe) 35%, transparent);
+  animation: dsh-genui-plan-pulse 2.2s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes dsh-genui-plan-pulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+.dsh-genui-plan-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1px 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.dsh-genui-plan-label {
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--dsw-alias-label-primary, #1f2328);
+}
+.dsh-genui-plan-item[data-state='done'] .dsh-genui-plan-label {
+  color: var(--dsw-alias-label-secondary, #4d5560);
+}
+.dsh-genui-plan-item[data-state='current'] .dsh-genui-plan-label {
+  font-weight: 600;
+}
+.dsh-genui-plan-item[data-state='todo'] .dsh-genui-plan-label {
+  color: var(--dsw-alias-label-secondary, #4d5560);
+}
+.dsh-genui-plan-item[data-state='error'] .dsh-genui-plan-label {
+  color: #b91c1c;
+}
+.dsh-genui-plan-time {
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--dsw-alias-label-tertiary, #8b949e);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.dsh-genui-plan-owner {
+  font-size: 11px;
+  line-height: 16px;
+  padding: 0 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  color: var(--dsw-alias-label-secondary, #4d5560);
+  background: color-mix(in srgb, var(--dsw-alias-label-primary, #1f2328) 6%, transparent);
+}
+.dsh-genui-plan-phase-count {
+  font-size: 10px;
+  line-height: 15px;
+  padding: 0 6px;
+  border-radius: 999px;
+  color: var(--dsw-alias-label-tertiary, #8b949e);
+  font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, var(--dsw-alias-label-primary, #1f2328) 7%, transparent);
+}
+.dsh-genui-plan-chevron {
+  margin-left: auto;
+  flex: none;
+  align-self: center;
+  font-size: 10px;
+  line-height: 1;
+  color: var(--dsw-alias-label-tertiary, #8b949e);
+  transition: transform 0.18s ease;
+  transform: rotate(0deg);
+}
+.dsh-genui-plan-row[aria-expanded='false'] .dsh-genui-plan-chevron {
+  transform: rotate(-90deg);
+}
+/* Collapse with a grid row: only the user's click animates, never hover or scroll. */
+.dsh-genui-plan-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.22s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.dsh-genui-plan-body[data-open] {
+  grid-template-rows: 1fr;
+}
+.dsh-genui-plan-body-inner {
+  overflow: hidden;
+  min-height: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.dsh-genui-plan-body[data-open] .dsh-genui-plan-body-inner {
+  margin-top: 3px;
+}
+.dsh-genui-plan-output,
+.dsh-genui-plan-note {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-secondary, #4d5560);
+}
+.dsh-genui-plan-note {
+  color: var(--dsw-alias-label-tertiary, #8b949e);
+}
+.dsh-genui-plan-field {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  line-height: 16px;
+  color: var(--dsw-alias-label-tertiary, #8b949e);
+  background: color-mix(in srgb, var(--dsw-alias-label-primary, #1f2328) 6%, transparent);
+  vertical-align: 1px;
+}
+.dsh-genui-plan-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-top: 3px;
+  contain: content;
+}
+.dsh-genui-plan-task {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 2px 6px;
+  margin: 0 -6px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.12s linear;
+}
+.dsh-genui-plan-task:hover {
+  background: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4d6bfe) 5%, transparent);
+}
+.dsh-genui-plan-task input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+.dsh-genui-plan-box {
+  position: relative;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 1px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1.5px var(--dsw-alias-border-l2, #d0d7de);
+  transition:
+    background-color 0.15s linear,
+    box-shadow 0.15s linear;
+}
+.dsh-genui-plan-task:hover .dsh-genui-plan-box {
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--dsw-alias-state-business-primary, #4d6bfe) 55%, transparent);
+}
+.dsh-genui-plan-task[data-checked] .dsh-genui-plan-box {
+  background: #16a34a;
+  box-shadow: none;
+}
+.dsh-genui-plan-task[data-checked] .dsh-genui-plan-box::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 1.5px;
+  width: 4px;
+  height: 7px;
+  border: solid #fff;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.dsh-genui-plan-task-text {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-primary, #1f2328);
+  transition: color 0.15s linear;
+}
+.dsh-genui-plan-task[data-checked] .dsh-genui-plan-task-text {
+  color: var(--dsw-alias-label-tertiary, #8b949e);
+  text-decoration: line-through;
+}
+.dsh-genui-plan-task[data-state='error']:not([data-checked]) .dsh-genui-plan-task-text {
+  color: #b91c1c;
+}
+.dsh-genui-plan-task[data-state='warning']:not([data-checked]) .dsh-genui-plan-task-text {
+  color: #b45309;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dsh-genui-plan-item[data-state='current'] .dsh-genui-plan-dot::after {
+    animation: none;
+    display: none;
+  }
+  .dsh-genui-plan-body,
+  .dsh-genui-plan-ring-fill,
+  .dsh-genui-plan-dot,
+  .dsh-genui-plan-row,
+  .dsh-genui-plan-task,
+  .dsh-genui-plan-box,
+  .dsh-genui-plan-task-text,
+  .dsh-genui-plan-chevron {
+    transition: none;
+  }
+}

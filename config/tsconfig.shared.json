@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022"],
+    "types": [],
+    "module": "NodeNext",
+    "rootDir": "../src",
+    "noEmit": true
+  },
+  "include": ["../src/config", "../src/protocol", "../src/post-check"]
+}

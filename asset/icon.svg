@@ -1,0 +1,18 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="genui-card-body" x1="9" y1="7" x2="27" y2="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7AC2FF" />
+      <stop offset="1" stop-color="#4A65E8" />
+    </linearGradient>
+    <linearGradient id="genui-card-bars" x1="12" y1="17" x2="24" y2="26" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5A8CF0" />
+      <stop offset="1" stop-color="#3D56C9" />
+    </linearGradient>
+  </defs>
+  <path d="M10 6H26C28.2 6 30 7.8 30 10V22C30 24.2 28.2 26 26 26H16L12 29.5V26H10C7.8 26 6 24.2 6 22V10C6 7.8 7.8 6 10 6Z" fill="url(#genui-card-body)" fill-opacity="0.22" />
+  <path d="M10 6H26C28.2 6 30 7.8 30 10V22C30 24.2 28.2 26 26 26H16L12 29.5V26H10C7.8 26 6 24.2 6 22V10C6 7.8 7.8 6 10 6Z" stroke="url(#genui-card-body)" stroke-width="2" stroke-linejoin="round" />
+  <path d="M10.5 10.5H25.5" stroke="#45D9E7" stroke-width="2" stroke-linecap="round" />
+  <rect x="10.5" y="19" width="3" height="4.5" rx="0.8" fill="url(#genui-card-bars)" />
+  <rect x="16.5" y="15" width="3" height="8.5" rx="0.8" fill="url(#genui-card-bars)" />
+  <rect x="22.5" y="17.5" width="3" height="6" rx="0.8" fill="url(#genui-card-bars)" />
+</svg>

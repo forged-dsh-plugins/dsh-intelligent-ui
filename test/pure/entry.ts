@@ -1,0 +1,11 @@
+/** Pure functions exported for the node test run. */
+export { compactDiff, diffLines, diffStats } from '../../src/dsh-bindings/client/diff'
+export { hardenBreaks, scanFences, splitFences } from '../../src/protocol/fences'
+export { componentRegistry, interpolate, parseGenUi } from '../../src/protocol/schema'
+export { compileFormula, computeChart, computeState } from '../../src/protocol/formula'
+export { createCardStore, cardStorageKey } from '../../src/components/card/card-storage'
+export { layoutEdges, minimumSpan } from '../../src/components/spatial/schematic-layout'
+export { lintGenUiSource, checkGenUiFence, validateGenUiFence } from '../../src/post-check/index'
+export { createSettingsStore, isUiMode } from '../../src/dsh-bindings/settings/browser'
+export { createPacer } from '../../src/hooks/pace'
+export { activeToolId, setToolRunning, subscribeActiveTool } from '../../src/dsh-bindings/client/active-tool'

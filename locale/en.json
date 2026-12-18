@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Inline UI in replies",
+    "description": "Renders genui, mermaid and drawio fences in AI replies as charts, interactive cards and diagrams. After installing, start a new session and ask the AI for a table or a chart. The \"Interface\" pill at the bottom right of the composer sets the global usage preference: Active has the AI reach for components on its own, Moderate only when you ask, Off stops the prompts. GenUI cards the AI gets wrong are held back and it is asked to fix them. With this plugin off, those three fences show as plain code blocks."
+  }
+}

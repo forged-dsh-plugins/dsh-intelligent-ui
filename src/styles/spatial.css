@@ -1,0 +1,262 @@
+.dsh-genui-spatial {
+  --sp-accent: var(--dsw-alias-state-business-primary, #4d6bfe);
+  --sp-paper: var(--dsw-alias-bg-layer-1, #fff);
+  --sp-rule: var(--dsw-alias-border-l2, #d0d7de);
+  --sp-text: var(--dsw-alias-label-secondary, #4d5560);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--dsh-content-font-size-secondary, 13px);
+  line-height: 1.5;
+}
+.dsh-genui-spatial small {
+  color: var(--sp-text);
+  font-size: 12px;
+}
+.dsh-genui-spatial-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.dsh-genui-spatial-bar select {
+  flex: 1 1 8em;
+  min-width: 0;
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+.dsh-genui-spatial :is(button, select) {
+  font: inherit;
+  background: var(--sp-paper);
+  color: inherit;
+  padding: 4px 8px;
+  cursor: pointer;
+  min-width: 30px;
+  min-height: 30px;
+  border: 1px solid var(--sp-rule);
+  border-radius: var(--dsw-radius-sm, 8px);
+}
+.dsh-genui-spatial :is(button, select):hover:not(:disabled) {
+  border-color: var(--sp-accent);
+}
+.dsh-genui-spatial button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.dsh-genui-spatial :focus-visible {
+  outline: 2px solid var(--sp-accent);
+  outline-offset: 2px;
+  z-index: 4;
+}
+.dsh-genui-spatial-canvas,
+.dsh-genui-spatial-board {
+  position: relative;
+  isolation: isolate;
+  min-height: 210px;
+  max-height: 400px;
+  aspect-ratio: 2;
+  width: 100%;
+  box-sizing: border-box;
+  background: color-mix(in srgb, var(--sp-accent) 3%, var(--sp-paper));
+  border: 1px solid var(--sp-rule);
+  border-radius: var(--dsw-radius-sm, 8px);
+  overflow: hidden;
+  user-select: none;
+}
+.dsh-genui-spatial-board {
+  display: grid;
+  min-width: 0;
+  min-height: 238px;
+  max-height: 340px;
+  aspect-ratio: 2.65;
+  padding: 38px 70px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  background-image: radial-gradient(var(--sp-rule) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.dsh-genui-spatial-board .dsh-genui-spatial-canvas {
+  min-height: 0;
+  width: auto;
+  aspect-ratio: auto;
+  background: transparent;
+  border: none;
+  overflow: visible;
+}
+.dsh-genui-spatial-canvas[data-pan='true'],
+.dsh-genui-spatial-canvas .dsh-genui-spatial-node {
+  touch-action: none;
+  cursor: grab;
+}
+.dsh-genui-spatial-canvas[data-pan='true']:active,
+.dsh-genui-spatial-canvas .dsh-genui-spatial-node:active {
+  cursor: grabbing;
+}
+.dsh-genui-spatial-canvas > svg {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+}
+.dsh-genui-spatial-canvas > svg > :is(polygon, polyline) {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke: var(--sp-text);
+  fill: none;
+}
+.dsh-genui-spatial-canvas > svg > polygon {
+  cursor: pointer;
+  stroke-dasharray: 4 3;
+  stroke: var(--sp-accent);
+  fill: color-mix(in srgb, var(--sp-accent) 10%, transparent);
+}
+.dsh-genui-spatial-canvas polygon[data-selected='true'] {
+  fill: color-mix(in srgb, var(--sp-accent) 24%, transparent);
+}
+.dsh-genui-spatial-canvas polyline {
+  cursor: pointer;
+  stroke-width: 3;
+}
+.dsh-genui-spatial-canvas polyline[data-selected='true'] {
+  stroke: var(--sp-accent);
+  stroke-width: 4;
+}
+.dsh-genui-spatial-board svg {
+  overflow: visible;
+  pointer-events: none;
+  color: var(--sp-text);
+}
+.dsh-genui-spatial-board g[data-active='true'] {
+  color: var(--sp-accent);
+}
+.dsh-genui-spatial-board g path {
+  stroke: currentColor;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+.dsh-genui-spatial-board g[data-active='true'] path {
+  stroke-width: 3;
+}
+.dsh-genui-spatial-board g polygon {
+  stroke: none;
+  fill: currentColor;
+}
+.dsh-genui-spatial-lng,
+.dsh-genui-spatial-lat {
+  position: absolute;
+  color: var(--sp-text);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+  pointer-events: none;
+}
+.dsh-genui-spatial-lng {
+  top: 0;
+  bottom: 0;
+  max-width: 20%;
+  transform: translateX(-50%);
+  background: linear-gradient(var(--sp-rule), var(--sp-rule)) center bottom / 1px calc(100% - 16px) no-repeat;
+}
+.dsh-genui-spatial-lat {
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-left: 3px;
+}
+.dsh-genui-spatial-lat::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--sp-rule);
+}
+.dsh-genui-spatial-canvas .dsh-genui-spatial-pin,
+.dsh-genui-spatial-node,
+.dsh-genui-spatial-edge {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+.dsh-genui-spatial-canvas .dsh-genui-spatial-pin {
+  background: transparent;
+  border: none;
+  padding: 0;
+  border-radius: 50%;
+}
+.dsh-genui-spatial-pin::before {
+  content: '';
+  display: block;
+  width: 11px;
+  height: 11px;
+  margin: auto;
+  border-radius: 50%;
+  border: 2px solid var(--sp-paper);
+  background: var(--sp-accent);
+  box-shadow: 0 0 0 1px var(--sp-accent);
+}
+.dsh-genui-spatial-pin span,
+.dsh-genui-spatial-node {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dsh-genui-spatial-pin span {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 1px 4px;
+  max-width: 7em;
+  border-radius: 4px;
+  background: var(--sp-paper);
+  font-size: 12px;
+  pointer-events: none;
+}
+.dsh-genui-spatial-pin [data-side='left'] {
+  right: 90%;
+}
+.dsh-genui-spatial-pin [data-side='right'] {
+  left: 90%;
+}
+.dsh-genui-spatial-pin[aria-pressed='true']::before {
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--sp-accent) 28%, transparent);
+}
+.dsh-genui-spatial [aria-pressed='true'] {
+  z-index: 2;
+  font-weight: 600;
+}
+.dsh-genui-spatial-canvas .dsh-genui-spatial-node {
+  width: max-content;
+  max-width: 124px;
+  box-sizing: border-box;
+}
+.dsh-genui-spatial-node[aria-pressed='true'] {
+  outline: 2px solid var(--sp-accent);
+  outline-offset: 1px;
+}
+.dsh-genui-spatial-canvas .dsh-genui-spatial-node[data-active='true'] {
+  border-color: var(--sp-accent);
+  background: color-mix(in srgb, var(--sp-accent) 16%, var(--sp-paper));
+  font-weight: 600;
+}
+.dsh-genui-spatial-edge {
+  background: var(--sp-paper);
+  width: max-content;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+  font-size: 12px;
+  color: var(--sp-text);
+  padding: 1px 4px;
+  max-width: 144px;
+  box-sizing: border-box;
+  border-radius: 4px;
+}

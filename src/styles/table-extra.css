@@ -1,0 +1,64 @@
+.dsh-genui-table-tools,
+.dsh-genui-table-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-secondary, #4d5560);
+  overflow-wrap: anywhere;
+}
+.dsh-genui-table-tools > span:first-child,
+.dsh-genui-table-head > .dsh-genui-block-title {
+  margin-inline-end: auto;
+}
+.dsh-genui-table-wrap .dsh-genui-btn {
+  min-height: 26px;
+  padding: 2px 6px;
+}
+.dsh-genui-table-wrap .dsh-genui-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.dsh-genui-table-tools select {
+  font: inherit;
+  color: inherit;
+  background: var(--dsw-alias-bg-layer-1, #fff);
+  border: 1px solid var(--dsw-alias-border-l2, #d0d7de);
+  border-radius: var(--dsw-radius-sm, 8px);
+  padding: 3px 6px;
+}
+.dsh-genui-table-wrap .dsh-genui-table-search {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+}
+.dsh-genui-table-tools .dsh-genui-table-search {
+  flex: 1 1 160px;
+}
+.dsh-genui-table-scroll {
+  overflow-x: auto;
+  min-width: 0;
+}
+.dsh-genui-table .dsh-genui-table-pick {
+  width: 24px;
+  text-align: center;
+  padding-inline: 2px;
+}
+.dsh-genui-table input[type='checkbox'] {
+  margin: 0 6px 0 0;
+  vertical-align: middle;
+  cursor: pointer;
+  accent-color: var(--dsw-alias-state-business-primary, #4d6bfe);
+}
+.dsh-genui-table .dsh-genui-table-pick input {
+  margin: 0;
+}
+.dsh-genui-table tbody tr td[data-selected] {
+  background: color-mix(in srgb, var(--dsw-alias-state-business-primary, #4d6bfe) 14%, transparent);
+}
+.dsh-genui-table-wrap :is(input, select, button):focus-visible {
+  outline: 2px solid var(--dsw-alias-state-business-primary, #4d6bfe);
+  outline-offset: 1px;
+}

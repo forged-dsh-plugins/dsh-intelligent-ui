@@ -1,0 +1,143 @@
+.dsh-genui-filetool {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.dsh-genui-filetool-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 2px 0;
+}
+.dsh-genui-filetool-path {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--dsw-alias-label-primary, #1f2328);
+  font: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  cursor: pointer;
+}
+.dsh-genui-filetool-path:hover .dsh-genui-filetool-name {
+  text-decoration: underline;
+}
+.dsh-genui-filetool-name {
+  font-weight: 500;
+  white-space: nowrap;
+}
+.dsh-genui-filetool-dir {
+  color: var(--dsw-alias-label-tertiary, #8b949e);
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dsh-genui-filetool-status {
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--dsw-alias-label-tertiary, #8b949e);
+  white-space: nowrap;
+}
+.dsh-genui-filetool-status-error {
+  color: #dc2626;
+}
+.dsh-genui-diff-stats {
+  display: inline-flex;
+  gap: 6px;
+  font-size: 11px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.dsh-genui-diff-add {
+  color: #16a34a;
+}
+.dsh-genui-diff-del {
+  color: #dc2626;
+}
+.dsh-genui-diff {
+  contain: layout style;
+  margin-top: 6px;
+  border: 1px solid var(--dsw-alias-border-l1, #eaeef2);
+  border-radius: var(--dsw-radius-sm, 8px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-height: 220px;
+  background: var(--dsw-alias-bg-base, #ffffff);
+  font-family: var(--ds-font-family-code, ui-monospace, monospace);
+  font-size: var(--dsh-code-font-size, 11px);
+  line-height: 1.65;
+}
+.dsh-genui-diff-line {
+  display: flex;
+  gap: 8px;
+  padding: 0 10px;
+  white-space: pre;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 18px;
+}
+.dsh-genui-diff-line.dsh-genui-diff-add {
+  background: color-mix(in srgb, #16a34a 10%, transparent);
+}
+.dsh-genui-diff-line.dsh-genui-diff-remove {
+  background: color-mix(in srgb, #dc2626 10%, transparent);
+}
+.dsh-genui-diff-sign {
+  flex: none;
+  width: 1ch;
+  color: var(--dsw-alias-label-tertiary, #8b949e);
+}
+.dsh-genui-diff-add .dsh-genui-diff-sign {
+  color: #16a34a;
+}
+.dsh-genui-diff-remove .dsh-genui-diff-sign {
+  color: #dc2626;
+}
+.dsh-genui-diff-text {
+  min-width: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.dsh-genui-diff-gap {
+  color: var(--dsw-alias-label-tertiary, #8b949e);
+  justify-content: center;
+}
+.dsh-genui-diff-empty {
+  padding: 8px 10px;
+  color: var(--dsw-alias-label-tertiary, #8b949e);
+}
+.dsh-genui-diff-running {
+  max-height: 180px;
+  scroll-behavior: smooth;
+}
+.dsh-genui-diff-expanded {
+  max-height: none;
+}
+.dsh-genui-diff:focus-visible {
+  outline: 2px solid var(--dsw-alias-state-business-primary, #2563eb);
+  outline-offset: 1px;
+}
+.dsh-genui-filetool-foot {
+  margin-top: 6px;
+}
+.dsh-genui-diff-more {
+  display: block;
+  width: 100%;
+  padding: 5px;
+  border: 1px solid var(--dsw-alias-border-l1, #eaeef2);
+  border-radius: var(--dsw-radius-sm, 8px);
+  background: transparent;
+  color: var(--dsw-alias-label-secondary, #4d5560);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.dsh-genui-diff-more:hover {
+  background: var(--dsw-alias-interactive-bg-hover, rgba(0, 0, 0, 0.05));
+}

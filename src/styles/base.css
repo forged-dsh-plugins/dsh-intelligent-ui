@@ -1,0 +1,167 @@
+.dsh-genui-root {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--dsh-content-font-size, 14px);
+  line-height: calc(24px + var(--dsh-content-font-delta, 0px));
+  color: var(--dsw-alias-label-primary, #1f2328);
+}
+.dsh-genui-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.dsh-genui-stopped {
+  align-self: flex-start;
+  padding: 0 6px;
+  border-radius: var(--dsw-radius-sm);
+  background: var(--dsw-alias-interactive-bg-hover, rgba(0, 0, 0, 0.05));
+  color: var(--dsw-alias-label-tertiary, #8b949e);
+  font-size: 11px;
+  line-height: 18px;
+}
+.dsh-genui-reasoning:not([data-expanded]) {
+  contain: size layout;
+  height: calc(24px + var(--dsh-content-font-delta, 0px));
+}
+.dsh-genui-reasoning [data-disclosure-header] {
+  overflow: hidden;
+}
+.dsh-genui-reasoning[data-expanded] [data-open] [data-disclosure-header] {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--dsw-alias-bg-base, #ffffff);
+}
+.dsh-genui-sep {
+  flex: none;
+  width: 2px;
+  height: 2px;
+  margin: 0 8px;
+  border-radius: 1px;
+  background: var(--dsw-alias-label-caption, #8b949e);
+}
+.dsh-genui-summary {
+  min-width: 0;
+  overflow: hidden;
+  flex: 1 1 auto;
+  font-size: var(--dsh-content-font-size-secondary, 13px);
+  line-height: calc(20px + var(--dsh-content-font-delta-secondary, 0px));
+  white-space: nowrap;
+}
+.dsh-genui-summary-text {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dsh-genui-think-body {
+  padding: 4px 0 4px calc(22px + var(--dsh-content-font-delta, 0px));
+  min-width: 0;
+}
+
+.dsh-genui-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--dsw-alias-border-l2, #d0d7de);
+  border-radius: var(--dsw-radius-md, 12px);
+  background: var(--dsw-alias-bg-layer-1, #ffffff);
+  overflow: hidden;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 10px 24px -18px rgba(0, 0, 0, 0.35);
+}
+.dsh-genui-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px 7px 12px;
+  min-height: 34px;
+  border-bottom: 1px solid var(--dsw-alias-border-l1, #eaeef2);
+  color: var(--dsw-alias-label-secondary, #4d5560);
+  font-size: 12px;
+  line-height: 18px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--dsw-alias-label-primary, #1f2328) 4%, transparent),
+    transparent
+  );
+}
+.dsh-genui-card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--dsw-alias-label-primary, #1f2328);
+}
+.dsh-genui-card-title::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--dsw-alias-state-business-primary, #4d6bfe);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dsw-alias-state-business-primary, #4d6bfe) 16%, transparent);
+}
+.dsh-genui-card-spacer {
+  flex: 1 1 auto;
+}
+.dsh-genui-card-body {
+  padding: 16px 12px;
+  overflow-x: auto;
+  background: color-mix(in srgb, var(--dsw-alias-bg-base, #ffffff) 40%, transparent);
+}
+.dsh-genui-card-body svg {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+}
+.dsh-genui-card-source {
+  margin: 0;
+  padding: 12px;
+  overflow-x: auto;
+  font-family: var(--ds-font-family-code, ui-monospace, monospace);
+  font-size: var(--dsh-code-font-size, 11px);
+  line-height: 1.6;
+  color: var(--dsw-alias-label-secondary, #4d5560);
+}
+.dsh-genui-btn {
+  border: 0;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary, #4d5560);
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: var(--dsw-radius-sm, 8px);
+  cursor: pointer;
+}
+.dsh-genui-btn:hover {
+  background: var(--dsw-alias-interactive-bg-hover, rgba(0, 0, 0, 0.05));
+  color: var(--dsw-alias-label-primary, #1f2328);
+}
+.dsh-genui-btn:focus-visible {
+  outline: 2px solid var(--dsw-alias-state-business-primary);
+  outline-offset: 2px;
+}
+.dsh-genui-error {
+  color: var(--dsw-alias-label-tertiary, #8b949e);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.dsh-genui-pending {
+  color: var(--dsw-alias-label-tertiary, #8b949e);
+  font-size: 12px;
+  padding: 8px 0;
+  text-align: center;
+}
+
+.dsh-genui-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
