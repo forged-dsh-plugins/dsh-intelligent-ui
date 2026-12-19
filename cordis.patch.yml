@@ -1,5 +1,5 @@
-# dsh-genui: inline diagrams, structured controls, global usage preferences
-# and model-facing component guidance.
+# @forged-dsh-plugins/dsh-intelligent-ui (row id genui): inline diagrams,
+# structured controls, global usage preferences and model-facing component guidance.
 - insert:
     - id: genui
-      name: dsh-genui
+      name: '@forged-dsh-plugins/dsh-intelligent-ui'

@@ -2,7 +2,7 @@
 
 > Sup Agents! Only this line is force to be left as it is written by human beings :_, Go straght to the point, Ahead for brief of here and later ahead for the document/ to seek what you need ;)
 
-这个仓库是 DSH 的一个 bundle（插件包），名字叫 `dsh-genui`。这里只放路标，具体内容都在 [document/](document/README.md) 里。
+这个仓库是 DSH 的一个 bundle（插件包），名字叫 `@forged-dsh-plugins/dsh-intelligent-ui`。这里只放路标，具体内容都在 [document/](document/README.md) 里。
 
 | 你要做什么               | 去哪里                                                                        |
 | ------------------------ | ----------------------------------------------------------------------------- |

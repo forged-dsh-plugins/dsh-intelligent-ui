@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import test from 'node:test'
-import * as bundle from 'dsh-genui'
+import * as bundle from '@forged-dsh-plugins/dsh-intelligent-ui'
 import { registerPostCheck } from '../dist/dsh-bindings/host/post-check.js'
 
 const text = text => ({ type: 'text', text })

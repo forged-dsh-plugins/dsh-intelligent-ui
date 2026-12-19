@@ -1,8 +1,14 @@
 {
-  "name": "dsh-genui",
+  "name": "@forged-dsh-plugins/dsh-intelligent-ui",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
   "description": "Generative UI for the DeepSeek Harness Web chat: assistant replies render Mermaid diagrams, structured cards and drawio schematics inline, with global model guidance.",
   "exports": {
     ".": "./dist/dsh-bindings/host/index.js",
