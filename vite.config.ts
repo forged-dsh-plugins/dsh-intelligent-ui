@@ -1,6 +1,9 @@
+import { readFileSync } from 'node:fs'
 import { defineConfig, type Plugin } from 'vite'
 
-const PLUGIN_ID = 'dsh-genui'
+// The Harness page requests the Client bundle by package name, so the module id
+// must follow package.json instead of being spelled out here.
+const PLUGIN_ID: string = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')).name
 
 /**
  * Wraps the built chunk in the loader envelope the Harness page expects, so
@@ -13,7 +16,7 @@ function harnessModule(): Plugin {
     enforce: 'post',
     generateBundle(_options, bundle) {
       const chunk = Object.values(bundle).find(entry => entry.type === 'chunk' && entry.isEntry)
-      if (!chunk || chunk.type !== 'chunk') throw new Error('dsh-genui: no entry chunk produced')
+      if (!chunk || chunk.type !== 'chunk') throw new Error(`${PLUGIN_ID}: no entry chunk produced`)
       chunk.code = [
         'window.__ModuleLoader__.load({',
         `  id: ${JSON.stringify(PLUGIN_ID)},`,
